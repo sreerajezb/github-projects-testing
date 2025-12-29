@@ -1,0 +1,70 @@
+name: Work Item
+description: Standardized engineering work item
+title: "[Type] Short, concrete description"
+labels: ["status: inbox"]
+
+body:
+  - type: dropdown
+    id: work_type
+    attributes:
+      label: Work Item Type
+      description: What kind of work is this?
+      options:
+        - Bug
+        - Feature
+        - Support
+        - Experiment
+    validations:
+      required: true
+
+  - type: dropdown
+    id: input_source
+    attributes:
+      label: Input Source
+      description: Where did this work come from?
+      options:
+        - Notion
+        - Customer
+        - Internal
+        - Incident
+        - Bug Report
+    validations:
+      required: true
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: T-Shirt Size
+      description: Rough effort estimate
+      options:
+        - S (hours)
+        - M (1–2 days)
+        - L (several days)
+        - XL (needs breakdown)
+    validations:
+      required: false
+
+  - type: input
+    id: owner
+    attributes:
+      label: Proposed Owner
+      description: GitHub username (optional)
+      placeholder: "@username"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem / Change Description
+      description: Plain English. What is broken or needs to change?
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: How do we know this is complete?
+    validations:
+      required: true
